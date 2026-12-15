@@ -5,6 +5,7 @@ import FutureLink from "../components/FutureLink.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Rail from "../components/Rail.astro";
 import "../styles/home.css";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
 
 const TEL = "tel:+380675578706";
 const stops = [
@@ -61,7 +62,7 @@ const jsonld = {
   description="Ліцензована приватна школа у Львові: 5–11 клас, 9:00–17:00 без домашніх завдань, ІТ тричі на тиждень, підготовка до НМТ. Безкоштовний пробний день: 067 557 8706."
 >
   <Fragment slot="head">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" />
@@ -86,8 +87,8 @@ const jsonld = {
         <p class="hero__hour hero__hour--end"><span>17:00</span></p>
         <figure class="hero__photo">
           <img
-            src="/images/class-1200.webp"
-            srcset="/images/class-640.webp 640w, /images/class-1200.webp 1200w"
+            src={`${B}images/class-1200.webp`}
+            srcset={`${B}images/class-640.webp 640w, ${B}images/class-1200.webp 1200w`}
             sizes="(min-width: 900px) 60vw, 100vw"
             width="1200" height="776" fetchpriority="high" decoding="async"
             alt="Учні за комп'ютерами в ІТ-класі IT STEP School Львів"
@@ -117,8 +118,8 @@ const jsonld = {
         <p class="lead">Шкільний день влаштований як послідовність: від першого уроку до вільного вечора вдома.</p>
         <figure class="photo photo--tall day__photo">
           <img
-            src="/images/lunch-1200.webp"
-            srcset="/images/lunch-640.webp 640w, /images/lunch-1200.webp 1200w"
+            src={`${B}images/lunch-1200.webp`}
+            srcset={`${B}images/lunch-640.webp 640w, ${B}images/lunch-1200.webp 1200w`}
             sizes="(min-width: 900px) 34vw, 100vw"
             width="1200" height="1465" loading="lazy" decoding="async"
             alt="Учні обідають у шкільній їдальні"
@@ -150,8 +151,8 @@ const jsonld = {
       </ol>
       <figure class="photo it__photo">
         <img
-          src="/images/it-1200.webp"
-          srcset="/images/it-640.webp 640w, /images/it-1200.webp 1200w"
+          src={`${B}images/it-1200.webp`}
+          srcset={`${B}images/it-640.webp 640w, ${B}images/it-1200.webp 1200w`}
           sizes="(min-width: 900px) 30vw, 100vw"
           width="1200" height="775" loading="lazy" decoding="async"
           alt="Учень у шоломі віртуальної реальності на уроці"
