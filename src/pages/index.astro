@@ -1,0 +1,331 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Rail from "../components/Rail.astro";
+import "../styles/home.css";
+
+const TEL = "tel:+380675578706";
+const stops = [
+  { fact: "9:00–17:00", text: "Школа повного дня: уроки, ІТ, обід і домашнє — все в стінах школи." },
+  { fact: "до 18", text: "учнів у класі — вчитель встигає до кожного." },
+  { fact: "щодня", text: "математика й англійська — не раз на тиждень, а кожного дня." },
+  { fact: "у школі", text: "Домашні завдання виконуються у школі. Додому дитина повертається вільною." },
+  { fact: "меню на вибір", text: "Харчування в школі: обід, який дитина обирає сама." },
+  { fact: "куратор і психолог", text: "У кожного класу є куратор; поруч працює шкільний психолог." },
+  { fact: "MyStat", text: "Батьки бачать оцінки й відвідуваність у застосунку." },
+  { fact: "безпека", text: "Закрита територія, відеоспостереження, укриття." },
+];
+const itList = ["Програмування", "Дизайн", "Мережі", "Розробка ігор", "Створення сайтів", "Мобільні застосунки"];
+const trust = [
+  { k: "Ліцензія МОН", v: "Ліцензований заклад загальної середньої освіти." },
+  { k: "З 1999 року", v: "Школа входить до мережі Академії IT STEP." },
+  { k: "15+ шкіл", v: "Мережа шкіл в Україні — одна платформа навчання." },
+  { k: "15 млн грн", v: "спрямовано на навчання дітей військовослужбовців." },
+];
+const formats = [
+  { id: "inperson", tab: "Очно", title: "Очно", text: "Повний день у школі з 9:00 до 17:00: уроки, ІТ, обід і домашнє — у класі, з вчителем поруч." },
+  { id: "online", tab: "Онлайн з камерою", title: "Онлайн з камерою", text: "Той самий день, але з дому: уроки онлайн з увімкненою камерою — вчитель бачить, що дитина в класі." },
+  { id: "hybrid", tab: "Гібрид Unicorn HUB", title: "Гібрид Unicorn HUB", text: "Поєднання очного та онлайн-навчання, наприклад 2 дні очно і 3 дні онлайн." },
+];
+const prices = [
+  { grade: "5–8 клас", m: "23 850", mnote: "10 платежів", p: "115 875", pnote: "2 платежі" },
+  { grade: "9–10 клас", m: "24 930", mnote: "10 платежів", p: "121 095", pnote: "2 платежі" },
+  { grade: "11 клас", m: "24 930", mnote: "9 платежів", p: "108 990", pnote: "2 платежі" },
+];
+const clubs = [
+  { name: ".NET", age: "10–16 р.", price: "2 000", place: "Стрийська, 45" },
+  { name: "Cambridge English B1–C1", age: "", price: "6 000", place: "Стрийська, 45" },
+  { name: "Біотехнології", age: "", price: "1 500", place: "" },
+  { name: "Minecraft Education", age: "8–12 р.", price: "1 200", place: "" },
+  { name: "Цифровий AI-художник", age: "", price: "1 200", place: "" },
+  { name: "Мобільна відеозйомка", age: "", price: "1 200", place: "" },
+  { name: "Арт-студія", age: "", price: "1 500", place: "" },
+  { name: "Шахи", age: "", price: "1 500", place: "" },
+];
+const ticks = [9, 10, 11, 12, 13, 14, 15, 16, 17];
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "IT STEP School Львів",
+  legalName: "Приватний заклад загальної середньої освіти ліцей «IT Step School Львів»",
+  telephone: "+380675578706",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Замарстинівська, 83а", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: ["https://www.instagram.com/step.school.lviv", "https://www.youtube.com/channel/UCODRsRE8yYwOwFJOo_8fU1Q"],
+};
+---
+<Base
+  lang="uk"
+  title="Приватна ІТ-школа у Львові, 5–11 клас, повний день | IT STEP School"
+  description="Ліцензована приватна школа у Львові: 5–11 клас, 9:00–17:00 без домашніх завдань, ІТ тричі на тиждень, підготовка до НМТ. Безкоштовний пробний день: 067 557 8706."
+>
+  <Fragment slot="head">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+
+  <Fragment slot="header">
+    <SiteHeader />
+    <Rail />
+  </Fragment>
+
+  <!-- 1. HERO -->
+  <Section id="hero" class="hero" rec="R-001,R-002,R-S02,R-S03,R-S05,R-S07">
+    <div class="wrap hero__inner">
+      <div class="hero__title">
+        <h1>Приватна ІТ-школа повного дня у Львові для 5–11 класів</h1>
+        <p class="hero__sub">Уроки, ІТ, англійська і домашнє — у школі. Додому — вільними.</p>
+      </div>
+
+      <div class="hero__band">
+        <p class="hero__hour hero__hour--start"><span>9:00</span><span class="hero__dash" aria-hidden="true"> —</span></p>
+        <p class="hero__hour hero__hour--end"><span>17:00</span></p>
+        <figure class="hero__photo">
+          <img
+            src="/images/class-1200.webp"
+            srcset="/images/class-640.webp 640w, /images/class-1200.webp 1200w"
+            sizes="(min-width: 900px) 60vw, 100vw"
+            width="1200" height="776" fetchpriority="high" decoding="async"
+            alt="Учні за комп'ютерами в ІТ-класі IT STEP School Львів"
+          />
+        </figure>
+        <div class="ruler" aria-hidden="true">
+          <span class="ruler__line"></span>
+          {ticks.map((h, i) => <span class="ruler__tick" style={`--i:${i}`}><b>{`${h}:00`}</b></span>)}
+        </div>
+      </div>
+
+      <div class="hero__cta">
+        <p class="hero__price"><span class="hero__price-big">від 23 850 грн/міс</span><span>без вступного внеску</span></p>
+        <a class="btn btn--primary btn--lg" href={TEL}>
+          <span class="only-d">Записатися на пробний день</span><span class="only-m">Подзвонити і записатися</span>
+        </a>
+        <a class="link-under hero__more" href="#day">Як минає день</a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. DAY -->
+  <Section id="day" class="sec" rec="R-003">
+    <div class="wrap grid">
+      <div class="day__head">
+        <h2>Як минає день з 9:00 до 17:00</h2>
+        <p class="lead">Шкільний день влаштований як послідовність: від першого уроку до вільного вечора вдома.</p>
+        <figure class="photo photo--tall day__photo">
+          <img
+            src="/images/lunch-1200.webp"
+            srcset="/images/lunch-640.webp 640w, /images/lunch-1200.webp 1200w"
+            sizes="(min-width: 900px) 34vw, 100vw"
+            width="1200" height="1465" loading="lazy" decoding="async"
+            alt="Учні обідають у шкільній їдальні"
+          />
+        </figure>
+      </div>
+      <ol class="stops">
+        {stops.map((s, i) => (
+          <li class="stop" data-reveal style={`--reveal-delay:${(i % 4) * 60}ms`}>
+            <span class="stop__fact">{s.fact}</span>
+            <span class="stop__text">{s.text}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <!-- 3. IT -->
+  <Section id="it" class="sec sec--tight" rec="R-004">
+    <div class="wrap grid it">
+      <div class="it__head">
+        <h2>ІТ у розкладі тричі на тиждень</h2>
+        <p class="lead">Це частина шкільної програми, а не окремий гурток: шість напрямів, з якими дитина працює щотижня.</p>
+      </div>
+      <ol class="it__list">
+        {itList.map((t, i) => (
+          <li class="it__row"><span class="it__n">0{i + 1}</span><span class="it__t">{t}</span></li>
+        ))}
+      </ol>
+      <figure class="photo it__photo">
+        <img
+          src="/images/it-1200.webp"
+          srcset="/images/it-640.webp 640w, /images/it-1200.webp 1200w"
+          sizes="(min-width: 900px) 30vw, 100vw"
+          width="1200" height="775" loading="lazy" decoding="async"
+          alt="Учень у шоломі віртуальної реальності на уроці"
+        />
+      </figure>
+    </div>
+  </Section>
+
+  <!-- 4. RESULTS -->
+  <Section id="results" class="sec sec--air" rec="R-005">
+    <div class="wrap grid results">
+      <div class="results__main">
+        <h2>Результати НМТ-2026</h2>
+        <p class="results__num"><span>158,32</span><small>/ 200</small></p>
+        <p class="results__cond">середній бал за результатами 47 учнів і 188 тестів. Усі учні подолали поріг.</p>
+      </div>
+      <ul class="trust">
+        {trust.map((t) => (
+          <li class="trust__row"><strong>{t.k}</strong><span>{t.v}</span></li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 5. FORMATS -->
+  <Section id="formats" class="sec sec--lime" rec="R-006">
+    <div class="wrap grid formats" data-tabs>
+      <div class="formats__head">
+        <h2>Формати навчання</h2>
+        <p class="lead">Оберіть, як дитина вчитиметься. Переїзд у межах мережі 15+ шкіл — без зміни платформи.</p>
+      </div>
+      <div class="formats__body">
+        <div class="tabs__list" role="tablist" aria-label="Формат навчання">
+          {formats.map((f, i) => (
+            <button type="button" role="tab" id={`tab-${f.id}`} aria-controls={`panel-${f.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={f.id}>{f.tab}</button>
+          ))}
+        </div>
+        <div class="tabs__panels">
+          {formats.map((f, i) => (
+            <div class="tabs__panel" role="tabpanel" id={`panel-${f.id}`} aria-labelledby={`tab-${f.id}`} data-panel={f.id} data-active={i === 0 ? "true" : "false"}>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. PRICE -->
+  <Section id="price" class="sec dark" rec="R-007">
+    <div class="wrap">
+      <div class="price__head">
+        <div>
+          <h2>Вартість навчання</h2>
+          <p class="lead">Ціни відкриті. Вступного внеску немає.</p>
+        </div>
+        <div class="tabs__list tabs__list--pill" role="tablist" aria-label="Спосіб оплати" data-tabs data-mode-switch>
+          <button type="button" role="tab" aria-selected="true" tabindex="0" data-tab="m">Помісячно</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="p">Двома платежами</button>
+        </div>
+      </div>
+      <table class="ptable" data-mode="m">
+        <caption class="visually-hidden">Вартість навчання по класах</caption>
+        <thead><tr><th scope="col">Клас</th><th scope="col">Вартість</th></tr></thead>
+        <tbody>
+          {prices.map((r) => (
+            <tr>
+              <th scope="row">{r.grade}</th>
+              <td>
+                <span class="pv pv--m"><b>{r.m}</b> грн/міс <em>{r.mnote}</em></span>
+                <span class="pv pv--p"><b>{r.p}</b> грн <em>{r.pnote}</em></span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div class="price__foot">
+        <p>Податковий кешбек до 60 000 грн — умови уточнюйте за телефоном.</p>
+        <a class="btn btn--lime" href={TEL}>Записатися на пробний день</a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. CLUBS -->
+  <Section id="clubs" class="sec dark sec--line" rec="R-008">
+    <div class="wrap grid clubs">
+      <div class="clubs__head">
+        <h2>Гуртки для дітей 8–16 років</h2>
+        <p class="lead">Вісім гуртків, від 1 200 до 6 000 грн/міс. Частина проходить на Стрийській, 45 (ТОЦ Fabrik).</p>
+      </div>
+      <ul class="clubs__list">
+        {clubs.map((c) => (
+          <li class="club">
+            <span class="club__name">{c.name}</span>
+            <span class="club__age">{c.age || "8–16 р."}</span>
+            <span class="club__price"><b>{c.price}</b> грн/міс</span>
+            <span class="club__place">{c.place || "уточнюється"}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 8. TRIAL -->
+  <Section id="trial" class="sec dark sec--line" rec="R-009">
+    <div class="wrap grid trial">
+      <div class="trial__head">
+        <h2>Безкоштовний пробний день</h2>
+        <ol class="steps">
+          <li><b>1</b><span>Зателефонуйте за номером <a href={TEL}>067 557 8706</a> (Пн–Пт 9:00–19:00).</span></li>
+          <li><b>2</b><span>Назвіть клас дитини та узгодьте день. Для яких класів проходить пробний день — уточнюйте за телефоном.</span></li>
+          <li><b>3</b><span>Приходьте до школи: м. Львів, вул. Замарстинівська, 83а.</span></li>
+        </ol>
+      </div>
+      <div class="trial__form" role="group" aria-labelledby="trial-form-title">
+        <h3 id="trial-form-title">Онлайн-заявка</h3>
+        <label class="field"><span>Ім'я батьків</span><input type="text" name="parent" disabled autocomplete="off" /></label>
+        <label class="field"><span>Телефон</span><input type="tel" name="phone" disabled autocomplete="off" /></label>
+        <label class="field"><span>Клас дитини</span>
+          <select name="grade" disabled>
+            <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option>
+          </select>
+        </label>
+        <FutureLink note="Онлайн-заявка з'явиться в повній версії сайту" class="btn btn--disabled btn--block">Надіслати</FutureLink>
+        <p class="trial__hint">Онлайн-заявка з'явиться в повній версії сайту. Поки що — дзвінок:</p>
+        <a class="btn btn--lime btn--block btn--lg" href={TEL}>Подзвонити 067 557 8706</a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 9. CONTACTS -->
+  <Section id="contacts" class="sec dark sec--line contacts" rec="R-010">
+    <div class="wrap">
+      <h2 class="contacts__big">17:00. <span>Домашнього немає.</span></h2>
+      <div class="contacts__cols">
+        <div>
+          <h3>Телефон</h3>
+          <a class="contacts__tel" href={TEL}>067 557 8706</a>
+          <p>Пн–Пт 09:00–19:00</p>
+        </div>
+        <div>
+          <h3>Школа</h3>
+          <p class="contacts__addr">м. Львів, вул. Замарстинівська, 83а</p>
+          <a class="link-under" href="https://www.google.com/maps/search/?api=1&query=%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%2C%20%D0%97%D0%B0%D0%BC%D0%B0%D1%80%D1%81%D1%82%D0%B8%D0%BD%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0%2083%D0%B0" rel="noopener" target="_blank">Відкрити на карті</a>
+        </div>
+        <div>
+          <h3>Інші адреси</h3>
+          <p>вул. Наукова, 2Б — уточнюється</p>
+          <p>вул. Стрийська, 45, ТОЦ Fabrik, 3 поверх — частина гуртків</p>
+          <p class="contacts__note">Що де відбувається — уточнюйте за телефоном.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Fragment slot="footer">
+    <footer class="footer dark">
+      <div class="wrap footer__in">
+        <p class="footer__legal">Приватний заклад загальної середньої освіти ліцей «IT Step School Львів»</p>
+        <ul class="footer__links">
+          <li><FutureLink note="Розділ у розробці">Документи</FutureLink></li>
+          <li><FutureLink note="Розділ у розробці">Політика конфіденційності</FutureLink></li>
+          <li><a href="https://www.instagram.com/step.school.lviv" rel="noopener" target="_blank">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCODRsRE8yYwOwFJOo_8fU1Q" rel="noopener" target="_blank">YouTube</a></li>
+          <li><a href="https://www.facebook.com/itstepschool" rel="noopener" target="_blank">Facebook</a></li>
+        </ul>
+      </div>
+    </footer>
+    <div class="dock" data-dock>
+      <a class="btn btn--primary" href={TEL}>Подзвонити</a>
+      <a class="btn btn--lime" href="#trial">Пробний день</a>
+    </div>
+  </Fragment>
+
+  <script>import "../scripts/home.ts";</script>
+</Base>

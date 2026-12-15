@@ -1,0 +1,44 @@
+---
+import FutureLink from "./FutureLink.astro";
+const nav = [
+  { href: "#day", label: "День" },
+  { href: "#it", label: "ІТ" },
+  { href: "#price", label: "Вартість" },
+  { href: "#clubs", label: "Гуртки" },
+  { href: "#contacts", label: "Контакти" },
+];
+const mobileNav = [
+  { href: "#day", label: "День" },
+  { href: "#it", label: "ІТ" },
+  { href: "#results", label: "Результати" },
+  { href: "#formats", label: "Формати" },
+  { href: "#price", label: "Вартість" },
+  { href: "#clubs", label: "Гуртки" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="header">
+  <div class="header__in wrap wrap--wide">
+    <a class="brand" href="#top" aria-label="IT STEP School Львів — на початок">
+      <span class="brand__mark">IT STEP</span>
+      <span class="brand__name">School<br />Львів</span>
+    </a>
+    <nav class="nav-d" aria-label="Розділи сторінки">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+    </nav>
+    <div class="header__act">
+      <a class="header__tel" href="tel:+380675578706">067 557 8706</a>
+      <a class="btn btn--primary" href="#trial">Пробний день</a>
+    </div>
+    <details class="menu" data-menu>
+      <summary class="menu__btn"><span class="menu__lbl">Меню</span><span class="menu__ico" aria-hidden="true"></span></summary>
+      <div class="menu__panel">
+        <nav aria-label="Розділи сторінки (меню)">
+          {mobileNav.map((n) => <a href={n.href}>{n.label}</a>)}
+          <FutureLink note="Розділ у розробці" class="menu__future">Вступ</FutureLink>
+        </nav>
+        <a class="btn btn--primary btn--block" href="tel:+380675578706">Подзвонити 067 557 8706</a>
+      </div>
+    </details>
+  </div>
+</header>

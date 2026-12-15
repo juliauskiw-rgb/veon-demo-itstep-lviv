@@ -1,0 +1,16 @@
+---
+// «Лінійка дня»: фіксована шкала вздовж лівого краю. Прогрес малює src/scripts/home.ts (--p, data-tone, aria-current).
+const marks = [
+  { at: 12, label: "ранок" },
+  { at: 32, label: "ІТ" },
+  { at: 52, label: "полудень" },
+  { at: 72, label: "вечір" },
+  { at: 92, label: "17:00" },
+];
+---
+<div class="rail" data-rail aria-hidden="true">
+  <div class="rail__track"><div class="rail__fill"></div></div>
+  <ol class="rail__marks">
+    {marks.map((m, i) => <li style={`--at:${m.at}%`} data-mark={i}><span class="rail__dot"></span><span class="rail__label">{m.label}</span></li>)}
+  </ol>
+</div>

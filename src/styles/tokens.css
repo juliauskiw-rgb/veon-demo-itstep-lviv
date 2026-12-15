@@ -1,0 +1,32 @@
+/* Hallmark · shape: left-rail-timeline · genre: modern-minimal · theme: custom · job: book · idea: "Головна — один шкільний день з 9:00 до 17:00: прокручування веде від ранку до вечора, і в кінці дня дитина вільна." · vibe: "ясний ранок, спокійний вечір, точний розклад" */
+/* paper: #F2F4EC · accent: #C6F432 · display: Geologica · body: Golos Text · hero: H1 і ціна ліворуч, лінійка дня 9:00 — 17:00 з фото класу на шкалі · nav: light-sticky-anchors · footer: dark-green-17:00 · imagery: client photos · signature: лінійка дня вздовж лівого краю, що заповнюється за прокручуванням */
+/* axes: light/grotesque/lime · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: P, лаймова лінія на світлому тлі не читається — на світлому прогрес малюється брендовим зеленим, на зеленому — лаймом */
+/* Waiver: прогрес шкали на світлому — зелений #04432F замість лайма (контраст лайма на світлому 1,2:1). Розмір H2 36 px (concept.md, шкала 96/56/36) — свідомо, REFLEX 78 знято; акцентний лайм на великих заливках лише при hover (посадка «committed»). Решта — за concept.md. */
+:root {
+  --color-bg: #F2F4EC;
+  --color-text: #14261D;
+  --color-muted: #4B5C52;
+  --color-brand: #04432F;
+  --color-accent: #C6F432;
+  --color-on-dark-muted: #A9C2B3;
+  --color-focus: #04432F;
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --radius: 6px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --space: 20px;
+  --container: 1280px;
+  --header-h: 60px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 72px; --s7: 112px;
+  --section-y: 72px;
+  --color-accent-ink: #04432F;
+  --rail-w: 28px;
+}
+@media (min-width: 900px) {
+  :root { --space: 40px; --header-h: 72px; --section-y: 120px; }
+}
+@media (min-width: 1100px) {
+  :root { --rail-w: 96px; }
+}
